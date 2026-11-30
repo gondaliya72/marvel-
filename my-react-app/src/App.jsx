@@ -8,6 +8,8 @@ import {
   OTHER_MOVIES,
   SPOTIFY_TRACKS,
   APPLE_TRACKS,
+  NAV_ITEMS,
+  NAV_MEGA_MENUS,
 } from "./data/marvelData";
 
 const App = () => {
@@ -49,49 +51,9 @@ const App = () => {
   const [authMode, setAuthMode] = useState(null);
   const [signedInEmail, setSignedInEmail] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isNewsMenuOpen, setIsNewsMenuOpen] = useState(false);
+  const [activeNavMenu, setActiveNavMenu] = useState(null);
 
-  const trendingNews = [
-    {
-      category: "MOVIES",
-      title: "Watch the Final 'Avengers: Doomsday' Trailer",
-      image:
-        "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_mas_dsk_04.webp",
-      url: "https://www.marvel.com/movies",
-    },
-    {
-      category: "COMICS",
-      title:
-        "WEBTOON and Marvel Announce New Marvel Comics App at New York Comic Con",
-      image:
-        "https://cdn.marvel.com/content/1x/musunset2026_com_mas_dsk_02.webp",
-      url: "https://www.marvel.com/comics",
-    },
-    {
-      category: "MOVIES",
-      title: "Marvel Studios Remembers Patrick Stewart, Our Professor X",
-      image:
-        "https://cdn.marvel.com/content/2x/dplus_lob_mas_dsk_05.webp",
-      url: "https://www.marvel.com/movies",
-    },
-    {
-      category: "COMICS",
-      title: "November 25's New Marvel Comics: The Full List",
-      image:
-        "https://cdn.marvel.com/content/1x/countdowntoavengersdoomsdayofficialpodcast_lob_mas_dsk_01.webp",
-      url: "https://www.marvel.com/comics",
-    },
-  ];
-
-  const newsSearchBy = [
-    "MOVIES",
-    "COMICS",
-    "TV SHOWS",
-    "GAMES",
-    "DIGITAL SERIES",
-    "CULTURE & LIFESTYLE",
-    "PODCASTS",
-  ];
+  const currentMegaMenu = activeNavMenu ? NAV_MEGA_MENUS[activeNavMenu] : null;
 
   const newsPages = {
     1: [
@@ -340,68 +302,57 @@ const App = () => {
       {/* Navbar */}
       <nav
         className="navbar-wrapper"
-        onMouseLeave={() => setIsNewsMenuOpen(false)}
+        onMouseLeave={() => setActiveNavMenu(null)}
       >
         <div
           className="navebar"
           onClick={() => isSearchOpen && setIsSearchOpen(false)}
         >
-          <h2
-            className={`home ${isNewsMenuOpen ? "nav-active" : ""}`}
-            onMouseEnter={() => setIsNewsMenuOpen(true)}
-            onClick={() => setIsNewsMenuOpen((prev) => !prev)}
-          >
-            NEWS
-          </h2>
-          {[
-            "COMICS",
-            "CHARACTERS",
-            "GAMES",
-            "MOVIES",
-            "TV SHOWS",
-            "VIDEOS",
-            "MORE",
-          ].map((item) => (
+          {NAV_ITEMS.map((item) => (
             <h2
               key={item}
-              className="home"
-              onMouseEnter={() => setIsNewsMenuOpen(false)}
+              className={`home ${activeNavMenu === item ? "nav-active" : ""}`}
+              onMouseEnter={() => setActiveNavMenu(item)}
+              onClick={() =>
+                setActiveNavMenu((prev) => (prev === item ? null : item))
+              }
             >
               {item}
             </h2>
           ))}
         </div>
 
-        {isNewsMenuOpen && (
-          <div className="news-megamenu" role="region" aria-label="Trending News">
+        {currentMegaMenu && (
+          <div
+            className="news-megamenu"
+            role="region"
+            aria-label={currentMegaMenu.heading}
+          >
             <div className="megamenu-top-links">
-              <a
-                href="#latest-news"
-                onClick={() => setIsNewsMenuOpen(false)}
-              >
-                LATEST NEWS
-              </a>
-              <a
-                href="https://www.marvel.com/articles"
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => setIsNewsMenuOpen(false)}
-              >
-                ALL NEWS
-              </a>
+              {currentMegaMenu.topLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noreferrer" : undefined}
+                  onClick={() => setActiveNavMenu(null)}
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
 
-            <h3 className="megamenu-heading">TRENDING NEWS</h3>
+            <h3 className="megamenu-heading">{currentMegaMenu.heading}</h3>
 
             <div className="megamenu-grid">
-              {trendingNews.map((item) => (
+              {currentMegaMenu.cards.map((item) => (
                 <a
                   key={item.title}
                   href={item.url}
                   target="_blank"
                   rel="noreferrer"
                   className="megamenu-card"
-                  onClick={() => setIsNewsMenuOpen(false)}
+                  onClick={() => setActiveNavMenu(null)}
                 >
                   <div className="megamenu-thumb-wrap">
                     <img
@@ -418,13 +369,13 @@ const App = () => {
 
             <div className="megamenu-search-by">
               <span className="megamenu-search-label">SEARCH BY</span>
-              {newsSearchBy.map((cat) => (
+              {currentMegaMenu.searchBy.map((cat) => (
                 <a
                   key={cat}
-                  href="https://www.marvel.com/articles"
+                  href={currentMegaMenu.searchUrl}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => setIsNewsMenuOpen(false)}
+                  onClick={() => setActiveNavMenu(null)}
                 >
                   {cat}
                 </a>
@@ -916,9 +867,8 @@ const App = () => {
                       <button
                         key={track.title}
                         type="button"
-                        className={`apple-track-row ${
-                          activeAppleTrack === idx ? "active" : ""
-                        } ${idx === APPLE_TRACKS.length - 1 ? "faded" : ""}`}
+                        className={`apple-track-row ${activeAppleTrack === idx ? "active" : ""
+                          } ${idx === APPLE_TRACKS.length - 1 ? "faded" : ""}`}
                         onClick={() => setActiveAppleTrack(idx)}
                       >
                         <img

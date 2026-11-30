@@ -264,3 +264,306 @@ export const APPLE_TRACKS = [
     image: "https://cdn.marvel.com/content/1x/thorthedarkworld_lob_crd_02_1.webp",
   },
 ];
+
+export const NAV_ITEMS = [
+  "NEWS",
+  "COMICS",
+  "CHARACTERS",
+  "GAMES",
+  "MOVIES",
+  "TV SHOWS",
+  "VIDEOS",
+  "MORE",
+];
+
+export const NAV_MEGA_MENUS = {
+  NEWS: {
+    topLinks: [
+      { label: "LATEST NEWS", href: "#latest-news" },
+      { label: "ALL NEWS", href: "https://www.marvel.com/articles", external: true },
+    ],
+    heading: "TRENDING NEWS",
+    cards: [
+      {
+        category: "MOVIES",
+        title: "Watch the Final 'Avengers: Doomsday' Trailer",
+        image: "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_mas_dsk_04.webp",
+        url: "https://www.marvel.com/movies",
+      },
+      {
+        category: "COMICS",
+        title: "WEBTOON and Marvel Announce New Marvel Comics App at New York Comic Con",
+        image: "https://cdn.marvel.com/content/1x/musunset2026_com_mas_dsk_02.webp",
+        url: "https://www.marvel.com/comics",
+      },
+      {
+        category: "MOVIES",
+        title: "Marvel Studios Remembers Patrick Stewart, Our Professor X",
+        image: "https://cdn.marvel.com/content/2x/dplus_lob_mas_dsk_05.webp",
+        url: "https://www.marvel.com/movies",
+      },
+      {
+        category: "COMICS",
+        title: "November 25's New Marvel Comics: The Full List",
+        image: "https://cdn.marvel.com/content/1x/countdowntoavengersdoomsdayofficialpodcast_lob_mas_dsk_01.webp",
+        url: "https://www.marvel.com/comics",
+      },
+    ],
+    searchBy: ["MOVIES", "COMICS", "TV SHOWS", "GAMES", "DIGITAL SERIES", "CULTURE & LIFESTYLE", "PODCASTS"],
+    searchUrl: "https://www.marvel.com/articles",
+  },
+  COMICS: {
+    topLinks: [
+      { label: "RELEASE CALENDAR", href: "https://www.marvel.com/comics/calendar", external: true },
+      { label: "MARVEL UNLIMITED", href: "https://www.marvel.com/unlimited", external: true },
+      { label: "STORMBREAKERS", href: "https://www.marvel.com/stormbreakers", external: true },
+      { label: "READING GUIDES", href: "https://www.marvel.com/comics/guides", external: true },
+    ],
+    heading: "LATEST COMICS",
+    cards: [
+      {
+        category: "COMICS",
+        title: "WEBTOON and Marvel Announce New Marvel Comics App",
+        image: "https://cdn.marvel.com/content/1x/musunset2026_com_mas_dsk_02.webp",
+        url: "https://www.marvel.com/comics",
+      },
+      {
+        category: "COMIC SERIES",
+        title: "Avengers #1: Doom's Shadow Begins",
+        image: "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_mas_dsk_04.webp",
+        url: "https://www.marvel.com/comics",
+      },
+      {
+        category: "COMICS",
+        title: "Spider-Man: Brand New Day Prelude Issues",
+        image: "https://cdn.marvel.com/content/1x/spidermanbrandnewday_lob_crd_02.webp",
+        url: "https://www.marvel.com/comics",
+      },
+      {
+        category: "COMICS",
+        title: "The Fantastic Four: First Steps Tie-In Collection",
+        image: "https://cdn.marvel.com/content/1x/thefantasticfourfirststeps_lob_crd_03.webp",
+        url: "https://www.marvel.com/comics",
+      },
+    ],
+    searchBy: ["CHARACTERS", "SERIES", "CREATORS", "EVENTS", "MARVEL UNLIMITED"],
+    searchUrl: "https://www.marvel.com/comics",
+  },
+  CHARACTERS: {
+    topLinks: [
+      { label: "ALL CHARACTERS", href: "https://www.marvel.com/characters", external: true },
+      { label: "TEAMS & GROUPS", href: "https://www.marvel.com/teams-and-groups", external: true },
+      { label: "EXPLORE ALL", href: "https://www.marvel.com/explore", external: true },
+    ],
+    heading: "FEATURED CHARACTERS",
+    cards: [
+      {
+        category: "CHARACTER",
+        title: "Doctor Doom (Victor Von Doom)",
+        image: "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_crd_03.webp",
+        url: "https://www.marvel.com/characters",
+      },
+      {
+        category: "CHARACTER",
+        title: "Spider-Man (Peter Parker)",
+        image: "https://cdn.marvel.com/content/1x/spidermanbrandnewday_lob_crd_02.webp",
+        url: "https://www.marvel.com/characters",
+      },
+      {
+        category: "CHARACTER",
+        title: "Captain America (Sam Wilson)",
+        image: "https://cdn.marvel.com/content/1x/captainamericabravenewworld_lob_crd_05.webp",
+        url: "https://www.marvel.com/characters",
+      },
+      {
+        category: "CHARACTER",
+        title: "Deadpool & Wolverine",
+        image: "https://cdn.marvel.com/content/1x/deadpoolandwolverine_lob_crd_03.webp",
+        url: "https://www.marvel.com/characters",
+      },
+    ],
+    searchBy: ["AVENGERS", "X-MEN", "FANTASTIC FOUR", "GUARDIANS OF THE GALAXY", "SPIDER-VERSE"],
+    searchUrl: "https://www.marvel.com/characters",
+  },
+  GAMES: {
+    topLinks: [
+      { label: "ALL GAMES", href: "https://www.marvel.com/games", external: true },
+      { label: "MARVEL RIVALS", href: "https://www.marvel.com/games/marvel-rivals", external: true },
+      { label: "MARVEL'S WOLVERINE", href: "https://www.marvel.com/games", external: true },
+    ],
+    heading: "FEATURED GAMES",
+    cards: [
+      {
+        category: "GAME",
+        title: "Marvel Rivals: Season Update & New Heroes",
+        image: "https://cdn.marvel.com/content/1x/avengerssecretwars_lob_crd_02.webp",
+        url: "https://www.marvel.com/games",
+      },
+      {
+        category: "GAME",
+        title: "Marvel's Spider-Man: Brand New Day Edition",
+        image: "https://cdn.marvel.com/content/1x/spider-mannowayhome_lob_crd_03.webp",
+        url: "https://www.marvel.com/games",
+      },
+      {
+        category: "GAME",
+        title: "Marvel's Wolverine — First Look",
+        image: "https://cdn.marvel.com/content/1x/logan_lob_crd_02.webp",
+        url: "https://www.marvel.com/games",
+      },
+      {
+        category: "GAME",
+        title: "Marvel's Blade — Coming Soon",
+        image: "https://cdn.marvel.com/content/1x/blade_lob_crd_01.webp",
+        url: "https://www.marvel.com/games",
+      },
+    ],
+    searchBy: ["CONSOLE", "PC", "MOBILE", "VR", "ARCADE"],
+    searchUrl: "https://www.marvel.com/games",
+  },
+  MOVIES: {
+    topLinks: [
+      { label: "IN THEATERS", href: "#movies" },
+      { label: "ALL MOVIES", href: "https://www.marvel.com/movies", external: true },
+      { label: "DISNEY+", href: "https://www.disneyplus.com/brand/marvel", external: true },
+    ],
+    heading: "FEATURED MOVIES",
+    cards: [
+      {
+        category: "DEC 18, 2026",
+        title: "Avengers: Doomsday",
+        image: "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_crd_03.webp",
+        url: "https://www.marvel.com/movies",
+      },
+      {
+        category: "2026",
+        title: "Spider-Man: Brand New Day",
+        image: "https://cdn.marvel.com/content/1x/spidermanbrandnewday_lob_crd_02.webp",
+        url: "https://www.marvel.com/movies",
+      },
+      {
+        category: "2025",
+        title: "The Fantastic Four: First Steps",
+        image: "https://cdn.marvel.com/content/1x/thefantasticfourfirststeps_lob_crd_03.webp",
+        url: "https://www.marvel.com/movies",
+      },
+      {
+        category: "2025",
+        title: "Thunderbolts*",
+        image: "https://cdn.marvel.com/content/1x/thenewavengers_lob_crd_01.webp",
+        url: "https://www.marvel.com/movies",
+      },
+    ],
+    searchBy: ["PHASE 6", "PHASE 5", "INFINITY SAGA", "SPIDER-MAN", "X-MEN"],
+    searchUrl: "https://www.marvel.com/movies",
+  },
+  "TV SHOWS": {
+    topLinks: [
+      { label: "DISNEY+ SERIES", href: "https://www.disneyplus.com/brand/marvel", external: true },
+      { label: "ALL TV SHOWS", href: "https://www.marvel.com/tv-shows", external: true },
+      { label: "ANIMATION", href: "https://www.marvel.com/tv-shows", external: true },
+    ],
+    heading: "FEATURED TV SHOWS",
+    cards: [
+      {
+        category: "DISNEY+",
+        title: "Stream Marvel Television on Disney+",
+        image: "https://cdn.marvel.com/content/2x/dplus_lob_mas_dsk_05.webp",
+        url: "https://www.disneyplus.com/brand/marvel",
+      },
+      {
+        category: "TV SHOW",
+        title: "VisionQuest — Behind the Scenes",
+        image: "https://cdn.marvel.com/content/1x/countdowntoavengersdoomsdayofficialpodcast_lob_mas_dsk_01.webp",
+        url: "https://www.marvel.com/tv-shows",
+      },
+      {
+        category: "TV SHOW",
+        title: "Daredevil: Born Again",
+        image: "https://cdn.marvel.com/content/1x/thenewavengers_lob_crd_01.webp",
+        url: "https://www.marvel.com/tv-shows",
+      },
+      {
+        category: "ANIMATION",
+        title: "Your Friendly Neighborhood Spider-Man",
+        image: "https://cdn.marvel.com/content/1x/spidermanbrandnewday_lob_crd_02.webp",
+        url: "https://www.marvel.com/tv-shows",
+      },
+    ],
+    searchBy: ["LIVE ACTION", "ANIMATION", "DISNEY+", "SPECIALS"],
+    searchUrl: "https://www.marvel.com/tv-shows",
+  },
+  VIDEOS: {
+    topLinks: [
+      { label: "TRAILERS & EXTRAS", href: "https://www.marvel.com/watch", external: true },
+      { label: "MARVEL LIVE", href: "https://www.marvel.com/watch", external: true },
+      { label: "ALL VIDEOS", href: "https://www.marvel.com/watch", external: true },
+    ],
+    heading: "LATEST VIDEOS",
+    cards: [
+      {
+        category: "TRAILERS & EXTRAS",
+        title: "Avengers: Doomsday | Official Trailer",
+        image: "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_mas_dsk_04.webp",
+        url: "https://www.marvel.com/watch",
+      },
+      {
+        category: "MARVEL LIVE",
+        title: "Countdown to 'Avengers: Doomsday' Official Podcast",
+        image: "https://cdn.marvel.com/content/1x/countdowntoavengersdoomsdayofficialpodcast_lob_mas_dsk_01.webp",
+        url: "https://www.marvel.com/watch",
+      },
+      {
+        category: "MARVEL LIVE",
+        title: "Best of Marvel Cosplay at NYCC 2026",
+        image: "https://cdn.marvel.com/content/1x/musunset2026_com_mas_dsk_02.webp",
+        url: "https://www.marvel.com/watch",
+      },
+      {
+        category: "DISNEY+",
+        title: "Marvel Studios: A Universe of Super Heroes",
+        image: "https://cdn.marvel.com/content/2x/dplus_lob_mas_dsk_05.webp",
+        url: "https://www.marvel.com/watch",
+      },
+    ],
+    searchBy: ["TRAILERS", "INTERVIEWS", "COMIC BREAKDOWNS", "PODCASTS"],
+    searchUrl: "https://www.marvel.com/watch",
+  },
+  MORE: {
+    topLinks: [
+      { label: "MARVEL UNLIMITED", href: "https://www.marvel.com/unlimited", external: true },
+      { label: "PODCASTS", href: "https://www.marvel.com/podcasts", external: true },
+      { label: "SHOP", href: "https://www.marvel.com/shop", external: true },
+      { label: "CULTURE & LIFESTYLE", href: "https://www.marvel.com/culture-lifestyle", external: true },
+    ],
+    heading: "MORE FROM MARVEL",
+    cards: [
+      {
+        category: "MARVEL UNLIMITED",
+        title: "Unlock 30,000+ Digital Comics Today",
+        image: "https://cdn.marvel.com/content/1x/musunset2026_com_mas_dsk_02.webp",
+        url: "https://www.marvel.com/unlimited",
+      },
+      {
+        category: "PODCASTS",
+        title: "Listen to the Official Avengers: Doomsday Podcast",
+        image: "https://cdn.marvel.com/content/1x/countdowntoavengersdoomsdayofficialpodcast_lob_mas_dsk_01.webp",
+        url: "https://www.marvel.com/podcasts",
+      },
+      {
+        category: "DISNEY+",
+        title: "Stream the Marvel Cinematic Universe on Disney+",
+        image: "https://cdn.marvel.com/content/2x/dplus_lob_mas_dsk_05.webp",
+        url: "https://www.disneyplus.com/brand/marvel",
+      },
+      {
+        category: "MUSIC",
+        title: "Listen to the Official Marvel Music Playlist",
+        image: "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_mas_dsk_04.webp",
+        url: "https://open.spotify.com",
+      },
+    ],
+    searchBy: ["PODCASTS", "SHOP", "THEME PARKS", "MARVEL INSIDER", "HELP"],
+    searchUrl: "https://www.marvel.com",
+  },
+};
