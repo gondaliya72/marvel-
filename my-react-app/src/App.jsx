@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import "./App.css";
 import AuthModal from "./components/AuthModal";
 import SearchPage from "./components/SearchPage";
+import NewsPage from "./pages/news";
 import {
   MARVEL_MOVIES,
   OTHER_MOVIES,
@@ -51,6 +52,7 @@ const App = () => {
   const [authMode, setAuthMode] = useState(null);
   const [signedInEmail, setSignedInEmail] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [activePage, setActivePage] = useState("home");
   const [activeNavMenu, setActiveNavMenu] = useState(null);
 
   const currentMegaMenu = activeNavMenu ? NAV_MEGA_MENUS[activeNavMenu] : null;
@@ -216,7 +218,11 @@ const App = () => {
           className="image1"
           src="https://www.marvel.com/assets/svg/marvel-logo.svg"
           alt="Marvel"
-          onClick={() => setIsSearchOpen(false)}
+          onClick={() => {
+            setIsSearchOpen(false);
+            setActivePage("home");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           style={{ cursor: "pointer" }}
         />
 
@@ -311,11 +317,21 @@ const App = () => {
           {NAV_ITEMS.map((item) => (
             <h2
               key={item}
-              className={`home ${activeNavMenu === item ? "nav-active" : ""}`}
+              className={`home ${
+                activeNavMenu === item || (item === "NEWS" && activePage === "news")
+                  ? "nav-active"
+                  : ""
+              }`}
               onMouseEnter={() => setActiveNavMenu(item)}
-              onClick={() =>
-                setActiveNavMenu((prev) => (prev === item ? null : item))
-              }
+              onClick={() => {
+                if (item === "NEWS") {
+                  setActivePage("news");
+                  setActiveNavMenu(null);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                } else {
+                  setActiveNavMenu((prev) => (prev === item ? null : item));
+                }
+              }}
             >
               {item}
             </h2>
@@ -335,7 +351,14 @@ const App = () => {
                   href={link.href}
                   target={link.external ? "_blank" : undefined}
                   rel={link.external ? "noreferrer" : undefined}
-                  onClick={() => setActiveNavMenu(null)}
+                  onClick={(e) => {
+                    if (link.href === "#latest-news") {
+                      e.preventDefault();
+                      setActivePage("news");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                    setActiveNavMenu(null);
+                  }}
                 >
                   {link.label}
                 </a>
@@ -352,7 +375,14 @@ const App = () => {
                   target="_blank"
                   rel="noreferrer"
                   className="megamenu-card"
-                  onClick={() => setActiveNavMenu(null)}
+                  onClick={(e) => {
+                    if (link.href === "#latest-news") {
+                      e.preventDefault();
+                      setActivePage("news");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                    setActiveNavMenu(null);
+                  }}
                 >
                   <div className="megamenu-thumb-wrap">
                     <img
@@ -375,7 +405,14 @@ const App = () => {
                   href={currentMegaMenu.searchUrl}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => setActiveNavMenu(null)}
+                  onClick={(e) => {
+                    if (link.href === "#latest-news") {
+                      e.preventDefault();
+                      setActivePage("news");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                    setActiveNavMenu(null);
+                  }}
                 >
                   {cat}
                 </a>
@@ -389,6 +426,10 @@ const App = () => {
         <SearchPage onClose={() => setIsSearchOpen(false)} />
       ) : (
         <>
+          {activePage === "news" ? (
+            <NewsPage />
+          ) : (
+            <>
           {/* Hero Slider */}
           <section className="hero">
             {slides.map((slide, index) => (
@@ -966,6 +1007,8 @@ const App = () => {
               </p>
             </div>
           </section>
+            </>
+          )}
 
           {/* Marvel Footer */}
           <footer className="marvel-footer">
