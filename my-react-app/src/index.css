@@ -1,0 +1,2876 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #e62429 #1a1a1a;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e62429;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b9141b;
+}
+
+body {
+  background: #fff;
+  color: #161616;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.hello {
+  height: 60px;
+  padding: 0 0 0 28px;
+  background: #202020;
+  border-bottom: 1px solid #393939;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  position: relative;
+  z-index: 10;
+}
+
+.header-right {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: stretch;
+}
+
+.comics-promo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 12px;
+  border-left: 1px solid #393939;
+  border-right: 1px solid #393939;
+  text-decoration: none;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.comics-promo:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.comics-burst-svg {
+  width: 66px;
+  height: 44px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.comics-promo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.comics-promo-title {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.comics-promo-sub {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #e4e4e4;
+  white-space: nowrap;
+}
+
+.webtoon-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 5px;
+  background: #00d564;
+  color: #111111;
+  font-size: 6px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  border-radius: 3px 3px 3px 0;
+  transform: skewX(-6deg);
+}
+
+.header-search-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  width: 52px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.header-search-btn:hover {
+  color: #e62429;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.header-search-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+.header-search-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.image1 {
+  width: 100px;
+  height: 45px;
+  object-fit: contain;
+  grid-column: 2;
+  align-self: center;
+  justify-self: center;
+}
+
+.auth-buttons {
+  grid-column: 1;
+  align-self: center;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 9px 16px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.auth-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.auth-btn:active {
+  transform: translateY(1px);
+}
+
+.login-btn {
+  background: transparent;
+  color: #f2f2f2;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.login-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+  color: #fff;
+}
+
+.signup-btn {
+  background: #e62429;
+  color: #fff;
+  border: 1px solid #e62429;
+}
+
+.signup-btn:hover {
+  background: #b9141b;
+  border-color: #b9141b;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navebar {
+  min-height: 55px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.3vw, 30px);
+  background: #202020;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navebar::-webkit-scrollbar {
+  display: none;
+}
+
+.home {
+  flex-shrink: 0;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.home:hover {
+  color: #e62429;
+}
+
+/* =========================
+   HERO SLIDER
+========================= */
+
+.hero {
+  width: 100%;
+  height: clamp(430px, 72vh, 720px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080b08;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  z-index: 0;
+}
+
+.hero-image.active {
+  opacity: 1;
+}
+
+/* Separate overlay keeps the text readable */
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      rgba(0, 0, 0, 0.88) 0%,
+      rgba(0, 0, 0, 0.68) 30%,
+      rgba(0, 0, 0, 0.28) 58%,
+      rgba(0, 0, 0, 0.04) 100%),
+    linear-gradient(0deg,
+      rgba(0, 0, 0, 0.28),
+      transparent 35%);
+}
+
+/* =========================
+   HERO CONTENT
+========================= */
+
+.hero-content {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: clamp(24px, 6.5vw, 100px);
+  transform: translateY(-50%);
+  width: min(540px, 58%);
+  color: #fff;
+  animation: heroEnter 0.55s ease both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-50% + 14px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+.hero-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+/* MARVEL STUDIOS label */
+
+.marvel-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  white-space: nowrap;
+}
+
+.marvel-label span {
+  background: #e62429;
+  color: #fff;
+  padding: 3px 5px;
+  margin-right: 6px;
+  letter-spacing: 0.4px;
+}
+
+/* Main title */
+
+.avengers-word {
+  max-width: 100%;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+}
+
+/* Subtitle */
+
+.doomsday-word {
+  margin-top: 6px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e62429;
+  color: #e6e8ef;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: clamp(18px, 2.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: clamp(3px, 0.6vw, 7px);
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+/* Description */
+
+.hero-description {
+  max-width: 410px;
+  margin: 0 0 24px;
+  color: #fff;
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.6;
+}
+
+/* Buttons */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-btn {
+  min-height: 46px;
+  padding: 14px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e62429;
+  border: 1px solid #e62429;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.hero-btn:hover {
+  background: #b9141b;
+  border-color: #b9141b;
+}
+
+.secondary-btn {
+  background: rgba(20, 20, 20, 0.5);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.secondary-btn:hover {
+  background: #333;
+  border-color: #fff;
+}
+
+/* Slider indicators */
+
+.slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 28px;
+}
+
+.slider-dot {
+  width: 25px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background 0.25s ease, width 0.25s ease;
+}
+
+.slider-dot.selected {
+  width: 42px;
+  background: #e62429;
+}
+
+/* =========================
+   MOVIE CARDS
+========================= */
+
+.div1 {
+  width: min(1270px, calc(100% - 48px));
+  margin: -52px auto 0;
+  padding: 22px 22px 24px;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+  background: #fff;
+}
+
+.div2 {
+  min-width: 0;
+  color: #171717;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.img1 {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  object-fit: cover;
+}
+
+.im {
+  margin-top: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease;
+}
+
+.div2:hover {
+  color: #e62429;
+}
+
+.div2:hover .im {
+  transform: translateY(-4px);
+}
+
+.h2 {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.p1 {
+  margin-top: 7px;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
+}
+
+/* =========================
+   DISNEY+ BANNER
+========================= */
+
+.div3 {
+  width: 100%;
+  margin-top: 32px;
+  position: relative;
+  overflow: hidden;
+  background: #040714;
+  min-height: 360px;
+  clip-path: polygon(0 0, 100% 0, 100% 93%, 0 100%);
+}
+
+.img2 {
+  display: block;
+  width: 100%;
+  height: clamp(360px, 38vw, 500px);
+  object-fit: cover;
+  object-position: right top;
+}
+
+.disney-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+      #040714 0%,
+      rgba(4, 7, 20, 0.94) 30%,
+      rgba(4, 7, 20, 0.55) 48%,
+      rgba(4, 7, 20, 0) 68%);
+}
+
+.disney-content {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: clamp(24px, 7vw, 110px);
+  transform: translateY(-50%);
+  max-width: 480px;
+  color: #fff;
+}
+
+.disney-logo {
+  margin-bottom: 10px;
+}
+
+.disney-svg {
+  width: clamp(130px, 14vw, 175px);
+  height: auto;
+  display: block;
+}
+
+.disney-title {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.disney-subtitle {
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.5;
+  color: #e6e8ef;
+  margin-bottom: 22px;
+}
+
+.disney-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 32px;
+  background: #e62429;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.disney-btn:hover {
+  background: #b9141b;
+}
+
+.disney-btn:active {
+  transform: translateY(1px);
+}
+
+.disney-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.banner-social-row {
+  width: min(1270px, calc(100% - 48px));
+  margin: 12px auto 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 18px;
+}
+
+.banner-social-link {
+  color: #767676;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.banner-social-link:hover {
+  color: #161616;
+}
+
+/* =========================
+   LATEST NEWS
+========================= */
+
+.div4,
+.div6 {
+  width: min(1270px, calc(100% - 48px));
+  margin: 72px auto 0;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.div4 h3,
+.div6 h4 {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #161616;
+}
+
+.div5 {
+  width: min(1270px, calc(100% - 48px));
+  margin: 22px auto 0;
+  background: transparent;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.news-card {
+  display: block;
+  text-decoration: none;
+  color: #161616;
+  min-width: 0;
+}
+
+.news-thumb-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111;
+}
+
+.news-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.news-card:hover .news-thumb {
+  transform: scale(1.03);
+}
+
+.news-category {
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #767676;
+}
+
+.news-title {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #161616;
+  transition: color 0.2s ease;
+}
+
+.news-card:hover .news-title {
+  color: #e62429;
+}
+
+.news-pagination {
+  margin-top: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.news-page-btn,
+.news-next-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #161616;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.news-page-btn:hover,
+.news-next-btn:hover {
+  color: #e62429;
+}
+
+.news-page-btn.active {
+  color: #e62429;
+  font-weight: 700;
+}
+
+.news-page-btn:focus-visible,
+.news-next-btn:focus-visible {
+  outline: 2px solid #e62429;
+  outline-offset: 2px;
+}
+
+.news-ellipsis {
+  font-size: 14px;
+  color: #767676;
+  user-select: none;
+}
+
+.news-next-btn {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* =========================
+   MARVEL MOVIES
+========================= */
+
+.div7 {
+  width: min(1270px, calc(100% - 48px));
+  margin: 24px auto 0;
+  padding-bottom: 48px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.marvel-movie-card {
+  text-decoration: none;
+}
+
+.img3 {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+  .navebar {
+    justify-content: flex-start;
+    gap: 24px;
+  }
+
+  .hero {
+    height: 58vh;
+    min-height: 390px;
+  }
+
+  .hero-content {
+    width: 65%;
+    left: 5%;
+  }
+
+  .div1 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: -28px;
+  }
+
+  .img1 {
+    max-width: 100%;
+  }
+
+  .div4,
+  .div6 {
+    margin-top: 52px;
+  }
+
+  .div7 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .hello {
+    height: 56px;
+    padding: 0 0 0 14px;
+  }
+
+  .comics-promo {
+    padding: 0 10px 0 8px;
+  }
+
+  .comics-burst-svg {
+    width: 48px;
+    height: 32px;
+  }
+
+  .comics-promo-text {
+    display: none;
+  }
+
+  .header-search-btn {
+    width: 40px;
+  }
+
+  .image1 {
+    width: 85px;
+    height: 40px;
+  }
+
+  .auth-buttons {
+    gap: 6px;
+  }
+
+  .auth-btn {
+    padding: 7px 10px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .navebar {
+    min-height: 48px;
+    padding: 0 14px;
+    gap: 22px;
+  }
+
+  .home {
+    font-size: 11px;
+  }
+
+  .hero {
+    height: 540px;
+    min-height: 0;
+    max-height: 650px;
+  }
+
+  .hero-image {
+    object-position: 62% center;
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(90deg,
+        rgba(0, 0, 0, 0.8),
+        rgba(0, 0, 0, 0.3)),
+      linear-gradient(0deg,
+        rgba(0, 0, 0, 0.65),
+        transparent 90%);
+  }
+
+  .hero-content {
+    top: auto;
+    bottom: 40px;
+    left: 24px;
+    width: calc(100% - 48px);
+    transform: none;
+    animation: mobileHeroEnter 0.5s ease both;
+  }
+
+  @keyframes mobileHeroEnter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-logo {
+    margin-bottom: 22px;
+  }
+
+  .marvel-label {
+    margin-left: 105px;
+    font-size: 9px;
+  }
+
+  .avengers-word {
+    font-size: clamp(38px, 8vw, 58px);
+    letter-spacing: -1.8px;
+  }
+
+  .doomsday-word {
+    margin-left: 34px;
+    font-size: clamp(18px, 4vw, 25px);
+    letter-spacing: 5px;
+  }
+
+  .hero-description {
+    max-width: 330px;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .hero-buttons {
+    gap: 9px;
+  }
+
+  .hero-btn {
+    min-height: 42px;
+    padding: 12px 14px;
+    font-size: 10px;
+  }
+
+  .slider-dots {
+    margin-top: 22px;
+  }
+
+  .div1 {
+    width: calc(100% - 28px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 12px;
+    margin-top: 22px;
+  }
+
+  .h2 {
+    font-size: 12px;
+  }
+
+  .p1 {
+    font-size: 10px;
+  }
+
+  .div3 {
+    margin-top: 20px;
+    min-height: 280px;
+  }
+
+  .img2 {
+    height: 280px;
+    object-position: 75% center;
+  }
+
+  .disney-overlay {
+    background: linear-gradient(90deg,
+        rgba(4, 7, 20, 0.95) 0%,
+        rgba(4, 7, 20, 0.85) 55%,
+        rgba(4, 7, 20, 0.35) 100%);
+  }
+
+  .disney-content {
+    left: 20px;
+    width: calc(100% - 40px);
+    max-width: 340px;
+  }
+
+  .disney-subtitle {
+    margin-bottom: 16px;
+  }
+
+  .disney-btn {
+    padding: 11px 24px;
+    font-size: 11px;
+  }
+
+  .div4,
+  .div6 {
+    width: calc(100% - 28px);
+    margin-top: 42px;
+    font-size: 19px;
+  }
+
+  .div5 {
+    width: calc(100% - 28px);
+    margin-top: 22px;
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+
+  .news-pagination {
+    margin-top: 26px;
+    gap: 14px;
+  }
+
+  .div7 {
+    width: calc(100% - 28px);
+    margin-top: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .hello {
+    padding: 0 12px;
+  }
+
+  .image1 {
+    width: 72px;
+    height: 34px;
+  }
+
+  .auth-buttons {
+    gap: 5px;
+  }
+
+  .auth-btn {
+    padding: 6px 8px;
+    font-size: 9px;
+    letter-spacing: 0.4px;
+  }
+
+  .hero {
+    height: 500px;
+  }
+
+  .hero-image {
+    object-position: 60% center;
+  }
+
+  .hero-content {
+    left: 18px;
+    bottom: 30px;
+    width: calc(100% - 36px);
+  }
+
+  .marvel-label {
+    margin-left: 88px;
+    font-size: 8px;
+  }
+
+  .avengers-word {
+    font-size: clamp(32px, 9.5vw, 44px);
+    letter-spacing: -1.5px;
+  }
+
+  .doomsday-word {
+    margin-left: 24px;
+    font-size: 17px;
+    letter-spacing: 4px;
+  }
+
+  .hero-logo {
+    margin-bottom: 18px;
+  }
+
+  .hero-description {
+    max-width: 270px;
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    align-items: stretch;
+    flex-direction: column;
+    width: min(260px, 100%);
+  }
+
+  .hero-btn {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .slider-dots {
+    margin-top: 18px;
+  }
+
+  .div1 {
+    width: calc(100% - 24px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+    margin-top: 18px;
+  }
+
+  .h2 {
+    font-size: 13px;
+  }
+
+  .p1 {
+    font-size: 10px;
+  }
+
+  .div4,
+  .div6 {
+    width: calc(100% - 24px);
+    margin-top: 36px;
+    font-size: 17px;
+  }
+
+  .div5 {
+    width: calc(100% - 24px);
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .news-pagination {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .div7 {
+    width: calc(100% - 24px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+}
+
+/* =========================
+   AUTH MODAL PAGE (MYDISNEY)
+========================= */
+
+.auth-user-email {
+  color: #f2f2f2;
+  font-size: 11px;
+  font-weight: 700;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-page-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: #030b1c;
+}
+
+.auth-page-overlay::-webkit-scrollbar {
+  display: none;
+}
+
+.auth-page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(0, 110, 230, 0.36), transparent 52%),
+    radial-gradient(circle at 82% 35%, rgba(16, 120, 255, 0.28), transparent 50%),
+    linear-gradient(135deg, rgba(4, 16, 40, 0.92) 0%, rgba(2, 10, 28, 0.96) 100%),
+    url("https://cdn.marvel.com/content/2x/dplus_lob_mas_dsk_05.webp") center / cover no-repeat;
+  filter: saturate(1.15);
+}
+
+.auth-page-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #161616;
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.auth-page-close:hover {
+  background: #f0f0f0;
+  transform: scale(1.05);
+}
+
+.auth-page-close:focus-visible {
+  outline: 2px solid #e62429;
+  outline-offset: 2px;
+}
+
+.auth-page-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+}
+
+.auth-marvel-logo {
+  width: 116px;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.auth-card {
+  width: 100%;
+  background: #252627;
+  border-radius: 16px;
+  padding: 26px 34px 22px;
+  color: #ffffff;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+}
+
+.mydisney-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.mydisney-my {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.mydisney-disney {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.auth-card-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.auth-card-subtitle {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d4d6dc;
+  margin-bottom: 22px;
+}
+
+.auth-email-pill {
+  color: #fff;
+}
+
+.auth-field-wrap {
+  margin-bottom: 12px;
+}
+
+.auth-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  background: #3a3b3e;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-input::placeholder {
+  color: #a9acb4;
+}
+
+.auth-input:focus {
+  background: #424448;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.auth-input.has-error {
+  border-bottom: 2px solid #e62429;
+}
+
+.auth-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 14px;
+  color: #ff4b50;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.auth-error-icon {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #e62429;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.auth-continue-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 9999px;
+  background: #e62429;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.auth-continue-btn:hover {
+  background: #c91b20;
+}
+
+.auth-continue-btn:active {
+  transform: translateY(1px);
+}
+
+.auth-continue-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.auth-mode-switch {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #c2c4ca;
+  text-align: center;
+}
+
+.auth-inline-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #5da9ff;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.auth-inline-link:hover {
+  color: #8cc2ff;
+}
+
+.auth-divider {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  margin: 16px 0 14px;
+}
+
+.auth-footer-heading {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.auth-footer-copy {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #b4b7be;
+  margin-bottom: 12px;
+}
+
+.auth-footer-link {
+  color: #5da9ff;
+  text-decoration: none;
+}
+
+.auth-footer-link:hover {
+  text-decoration: underline;
+}
+
+.auth-family-logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  color: #93969d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.logo-hulu {
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+.logo-espn {
+  font-style: italic;
+  font-weight: 900;
+}
+
+.logo-natgeo {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.logo-abc {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #93969d;
+  color: #252627;
+  font-size: 9px;
+  font-weight: 900;
+  display: inline-grid;
+  place-items: center;
+}
+
+.logo-marvel {
+  border: 1px solid #93969d;
+  padding: 1px 3px;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.logo-sw {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 26px 20px 22px;
+  }
+
+  .auth-card-title {
+    font-size: 21px;
+  }
+}
+
+/* =========================
+   SEARCH PAGE
+========================= */
+
+.header-search-btn.active {
+  color: #e62429;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.search-page {
+  background: #ffffff;
+  min-height: calc(100vh - 115px);
+  color: #161616;
+}
+
+.search-subbar {
+  height: 44px;
+  background: #151515;
+  display: flex;
+  align-items: center;
+}
+
+.search-subbar-inner {
+  width: min(1140px, calc(100% - 48px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.search-back-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: #cccccc;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.search-back-btn:hover {
+  color: #ffffff;
+}
+
+.search-container {
+  width: min(1140px, calc(100% - 48px));
+  margin: 34px auto 0;
+  padding-bottom: 60px;
+}
+
+.search-input-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid #c8ab68;
+  border-bottom: 2px solid #161616;
+  background: #ffffff;
+}
+
+.search-input-icon {
+  width: 22px;
+  height: 22px;
+  color: #161616;
+  flex-shrink: 0;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #161616;
+}
+
+.search-field::placeholder {
+  color: #999999;
+}
+
+.search-clear-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: #767676;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.search-clear-btn:hover {
+  color: #161616;
+}
+
+.search-suggestions {
+  border: 1px solid #ececec;
+  border-top: 0;
+  background: #ffffff;
+  padding: 10px 0;
+}
+
+.search-suggestion-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 22px;
+  text-decoration: none;
+  color: #555555;
+  transition: background-color 0.15s ease;
+}
+
+.search-suggestion-row:hover {
+  background: #f7f7f7;
+}
+
+.search-suggestion-cat {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #767676;
+}
+
+.search-suggestion-title {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: #444444;
+}
+
+.search-match-bold {
+  font-weight: 700;
+  color: #161616;
+}
+
+.search-no-results {
+  padding: 18px 22px;
+  font-size: 13px;
+  color: #555555;
+}
+
+.search-results-layout {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 28px;
+  align-items: start;
+}
+
+.search-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 14px;
+  border-bottom: 1px solid #ececec;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.search-filter-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.search-tab-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 8px 0 10px;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #767676;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.search-tab-btn:hover {
+  color: #161616;
+}
+
+.search-tab-btn.active {
+  color: #161616;
+  border-bottom-color: #e62429;
+}
+
+.search-main-col {
+  min-width: 0;
+}
+
+.daily-bugle-box {
+  background: #f5f5f5;
+  padding: 20px 18px;
+  border-top: 2px solid #e62429;
+}
+
+.daily-bugle-heading {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-align: center;
+  color: #161616;
+  margin-bottom: 8px;
+}
+
+.daily-bugle-sub {
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  color: #555555;
+  margin-bottom: 18px;
+}
+
+.daily-bugle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.search-sidebar-card {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 12px;
+  align-items: start;
+  text-decoration: none;
+  color: #161616;
+}
+
+.search-sidebar-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #111111;
+}
+
+.search-sidebar-cat {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #767676;
+  margin-bottom: 4px;
+}
+
+.search-sidebar-title {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #161616;
+  transition: color 0.2s ease;
+}
+
+.search-sidebar-card:hover .search-sidebar-title {
+  color: #e62429;
+}
+
+/* Latest Videos */
+
+.latest-videos-section {
+  margin-top: 52px;
+}
+
+.latest-videos-heading {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #161616;
+  margin-bottom: 18px;
+}
+
+.latest-videos-wrap {
+  position: relative;
+}
+
+.latest-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.video-card {
+  display: block;
+  text-decoration: none;
+  color: #161616;
+}
+
+.video-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111111;
+}
+
+.video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.video-card:hover .video-thumb {
+  transform: scale(1.03);
+}
+
+.video-play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #161616;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  padding-left: 2px;
+}
+
+.video-duration {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 5px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.video-category {
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: #767676;
+  text-transform: uppercase;
+}
+
+.video-title {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #161616;
+  transition: color 0.2s ease;
+}
+
+.video-card:hover .video-title {
+  color: #e62429;
+}
+
+.videos-next-arrow {
+  position: absolute;
+  top: 28%;
+  right: -12px;
+  width: 28px;
+  height: 44px;
+  border: 0;
+  background: #e62429;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.videos-next-arrow:hover {
+  background: #b9141b;
+}
+
+/* Marvel Unlimited Banner */
+
+.mu-banner {
+  width: 100%;
+  background: #0a0a0a;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  overflow: hidden;
+}
+
+.mu-collage {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+
+.mu-collage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75);
+}
+
+.mu-logo-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-55%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+.mu-logo-marvel {
+  background: #e62429;
+  color: #ffffff;
+  padding: 3px 8px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.mu-logo-u {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 62px;
+  line-height: 0.9;
+  color: #ffffff;
+}
+
+.mu-logo-sub {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.mu-content {
+  padding: 36px clamp(24px, 5vw, 72px);
+  max-width: 560px;
+}
+
+.mu-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #c8a263;
+  margin-bottom: 10px;
+}
+
+.mu-title {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.mu-copy {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d4d6dc;
+  margin-bottom: 20px;
+}
+
+.mu-join-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.mu-join-btn:hover {
+  background: #e62429;
+  border-color: #e62429;
+}
+
+.mu-disclaimer {
+  margin-top: 14px;
+  font-size: 10px;
+  color: #9a9da5;
+}
+
+/* Marvel Footer */
+
+.marvel-footer {
+  background: #151515;
+  color: #ffffff;
+  padding: 48px 24px 30px;
+}
+
+.marvel-footer-main {
+  width: min(1140px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr auto 1fr;
+  align-items: start;
+  gap: 32px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+}
+
+.footer-m-badge {
+  width: 64px;
+  height: 92px;
+  background: #e62429;
+  color: #ffffff;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 58px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.footer-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-links-col a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  transition: color 0.2s ease;
+}
+
+.footer-links-col a:hover {
+  color: #e62429;
+}
+
+.footer-comics-promo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.footer-social {
+  justify-self: end;
+}
+
+.footer-social-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.footer-social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  max-width: 190px;
+}
+
+.footer-social-icons a {
+  color: #999999;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.footer-social-icons a:hover {
+  color: #ffffff;
+}
+
+.marvel-footer-legal {
+  width: min(1140px, 100%);
+  margin: 42px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  font-size: 11px;
+  color: #888888;
+}
+
+.marvel-footer-legal a {
+  color: #888888;
+  text-decoration: none;
+}
+
+.marvel-footer-legal a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .search-results-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .latest-videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mu-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .mu-collage {
+    height: 220px;
+    clip-path: none;
+  }
+
+  .marvel-footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-social {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .search-container,
+  .search-subbar-inner {
+    width: calc(100% - 28px);
+  }
+
+  .search-suggestion-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 10px 14px;
+  }
+
+  .search-sidebar-card {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .latest-videos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-left {
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+}
+
+/* =========================
+   NEWS MEGA MENU
+========================= */
+
+.navbar-wrapper {
+  position: relative;
+  z-index: 25;
+}
+
+.home.nav-active {
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 #e62429;
+  padding-bottom: 4px;
+}
+
+.news-megamenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: #ffffff;
+  color: #161616;
+  padding: 20px 24px 26px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.megamenu-top-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.megamenu-top-links a {
+  text-decoration: none;
+  color: #161616;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  transition: color 0.2s ease;
+}
+
+.megamenu-top-links a:hover {
+  color: #e62429;
+}
+
+.megamenu-heading {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-align: center;
+  color: #161616;
+  margin-bottom: 20px;
+}
+
+.megamenu-grid {
+  width: min(1140px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.megamenu-card {
+  display: block;
+  text-decoration: none;
+  color: #161616;
+  min-width: 0;
+}
+
+.megamenu-thumb-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111111;
+}
+
+.megamenu-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.megamenu-card:hover .megamenu-thumb {
+  transform: scale(1.03);
+}
+
+.megamenu-cat {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #767676;
+  text-transform: uppercase;
+}
+
+.megamenu-title {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #161616;
+  transition: color 0.2s ease;
+}
+
+.megamenu-card:hover .megamenu-title {
+  color: #e62429;
+}
+
+.megamenu-search-by {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 22px;
+}
+
+.megamenu-search-label {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: #c8a263;
+}
+
+.megamenu-search-by a {
+  text-decoration: none;
+  color: #161616;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  transition: color 0.2s ease;
+}
+
+.megamenu-search-by a:hover {
+  color: #e62429;
+}
+
+@media (max-width: 900px) {
+  .megamenu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .news-megamenu {
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  .megamenu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   LOAD MORE & MUSIC PLAYLIST
+========================= */
+
+.load-more-wrap {
+  width: min(1270px, calc(100% - 48px));
+  margin: 8px auto 0;
+  display: flex;
+  justify-content: center;
+}
+
+.load-more-btn {
+  appearance: none;
+  border: 0;
+  background: #e62429;
+  color: #ffffff;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  padding: 13px 40px;
+  cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.load-more-btn:hover {
+  background: #b9141b;
+}
+
+.load-more-btn:active {
+  transform: translateY(1px);
+}
+
+.music-section {
+  width: min(1270px, calc(100% - 48px));
+  margin: 64px auto 64px;
+}
+
+.music-heading {
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #161616;
+  margin-bottom: 24px;
+}
+
+.music-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Spotify Card */
+
+.spotify-card {
+  background: #a50a0f;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.spotify-top-area {
+  padding: 20px 22px 12px;
+  background: linear-gradient(180deg, #b80c12 0%, #9b090e 100%);
+}
+
+.spotify-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.spotify-cover {
+  width: 112px;
+  height: 112px;
+  background: #000000;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.spotify-cover-marvel {
+  background: #e62429;
+  color: #ffffff;
+  padding: 2px 6px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+
+.spotify-cover-music {
+  color: #ffffff;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.spotify-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.spotify-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.spotify-title-row h3 {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.spotify-sub {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 5px 0 10px;
+}
+
+.spotify-preview-pill {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.spotify-save-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.spotify-plus-circle {
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.spotify-save-link:hover {
+  text-decoration: underline;
+}
+
+.spotify-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.spotify-ctrl {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.spotify-play-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #8f1419;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  padding-left: 2px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.spotify-track-list {
+  background: #6d070b;
+  padding: 8px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spotify-track-row {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.spotify-track-row:hover,
+.spotify-track-row.active {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.spotify-track-num {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.spotify-track-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.spotify-track-info strong {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spotify-track-info small {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.spotify-track-dur {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Apple Music Card */
+
+.apple-card {
+  background: #ffffff;
+  border: 1px solid #e5e5ea;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #161616;
+  display: grid;
+  grid-template-columns: 215px 1fr;
+}
+
+.apple-left-panel {
+  background: #f6f6f8;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.apple-brand {
+  font-size: 15px;
+  font-weight: 700;
+  color: #767676;
+  margin-bottom: 14px;
+}
+
+.apple-cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+.apple-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.apple-cover-top-text {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #ffffff;
+  font-family: "Roboto Condensed", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.apple-cover-corner {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 1px 4px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 10px;
+}
+
+.apple-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.apple-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.apple-artist {
+  font-size: 13px;
+  color: #767676;
+}
+
+.apple-more-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d9d9de;
+  color: #555555;
+  font-size: 9px;
+  display: grid;
+  place-items: center;
+}
+
+.apple-play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 36px;
+  border-radius: 9999px;
+  background: #1d1d1f;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.apple-view-link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #161616;
+  text-decoration: none;
+}
+
+.apple-view-link:hover {
+  text-decoration: underline;
+}
+
+.apple-right-panel {
+  padding: 14px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.apple-signin-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.apple-signin-btn {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: #e5e5ea;
+  color: #666666;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.apple-track-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.apple-track-row {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #ececef;
+  padding: 7px 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.apple-track-row.active {
+  background: #f5f5f7;
+  border-radius: 6px;
+}
+
+.apple-track-row.faded {
+  opacity: 0.35;
+  border-bottom: 0;
+}
+
+.apple-track-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.apple-track-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.apple-track-text strong {
+  font-size: 13px;
+  color: #161616;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apple-track-text small {
+  font-size: 11px;
+  color: #767676;
+}
+
+.apple-privacy-note {
+  margin-top: 8px;
+  text-align: right;
+  font-size: 10px;
+  color: #8e8e93;
+}
+
+/* Marvel Comics App Banner overlay */
+
+.comics-app-badge-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-55%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.comics-app-burst-lg {
+  width: 170px;
+  height: auto;
+}
+
+.comics-app-powered {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 900px) {
+  .music-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .apple-card {
+    grid-template-columns: 1fr;
+  }
+
+  .apple-cover-wrap {
+    max-width: 180px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
