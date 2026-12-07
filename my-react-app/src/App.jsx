@@ -374,7 +374,14 @@ const App = () => {
       </nav>
 
       {isSearchOpen ? (
-        <SearchPage onClose={() => setIsSearchOpen(false)} />
+        <SearchPage
+          onClose={() => setIsSearchOpen(false)}
+          onNavigate={(page) => {
+            setActivePage(page);
+            setIsSearchOpen(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        />
       ) : (
         <>
           {activePage === "news" ? (

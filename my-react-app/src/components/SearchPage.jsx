@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { SEARCH_CATALOG } from "../data/searchCatalog";
 
 const FILTER_TABS = [
   "ALL",
@@ -10,99 +11,6 @@ const FILTER_TABS = [
   "MOVIES",
   "TV",
   "GAMES",
-];
-
-const SEARCH_CATALOG = [
-  {
-    type: "COMICS",
-    category: "COMIC SERIES",
-    title: "STAN LEE MEETS DR. DOOM (2006)",
-    url: "https://www.marvel.com/comics",
-  },
-  {
-    type: "COMICS",
-    category: "COMIC SERIES",
-    title: "TRUE BELIEVERS: WHAT IF DR. DOOM HAD BECOME A HERO? (2018)",
-    url: "https://www.marvel.com/comics",
-  },
-  {
-    type: "COMICS",
-    category: "COMIC ISSUE",
-    title: "STAN LEE MEETS DR. DOOM (2006) #1",
-    url: "https://www.marvel.com/comics",
-  },
-  {
-    type: "ARTICLES",
-    category: "LANDING PAGE",
-    title: "MU DR. DOOM SELL PAGE 2026 - 50% OFF FIRST MONTH BACK",
-    url: "https://www.marvel.com/unlimited",
-  },
-  {
-    type: "MOVIES",
-    category: "MOVIE",
-    title: "AVENGERS: DOOMSDAY (2026)",
-    url: "https://www.marvel.com/movies",
-  },
-  {
-    type: "MOVIES",
-    category: "MOVIE",
-    title: "AVENGERS: SECRET WARS (2027)",
-    url: "https://www.marvel.com/movies",
-  },
-  {
-    type: "MOVIES",
-    category: "MOVIE",
-    title: "SPIDER-MAN: BRAND NEW DAY (2026)",
-    url: "https://www.marvel.com/movies",
-  },
-  {
-    type: "MOVIES",
-    category: "MOVIE",
-    title: "THE FANTASTIC FOUR: FIRST STEPS (2025)",
-    url: "https://www.marvel.com/movies",
-  },
-  {
-    type: "MOVIES",
-    category: "MOVIE",
-    title: "BLACK PANTHER 3 (2028)",
-    url: "https://www.marvel.com/movies",
-  },
-  {
-    type: "CHARACTERS",
-    category: "CHARACTER",
-    title: "DOCTOR DOOM (VICTOR VON DOOM)",
-    url: "https://www.marvel.com/characters",
-  },
-  {
-    type: "CHARACTERS",
-    category: "CHARACTER",
-    title: "SPIDER-MAN (PETER PARKER)",
-    url: "https://www.marvel.com/characters",
-  },
-  {
-    type: "GROUPS",
-    category: "GROUP",
-    title: "AVENGERS",
-    url: "https://www.marvel.com/characters",
-  },
-  {
-    type: "TV",
-    category: "TV SHOW",
-    title: "VISIONQUEST",
-    url: "https://www.marvel.com/tv-shows",
-  },
-  {
-    type: "GAMES",
-    category: "GAME",
-    title: "MARVEL RIVALS",
-    url: "https://www.marvel.com/games",
-  },
-  {
-    type: "VIDEOS",
-    category: "VIDEO",
-    title: "BEST OF MARVEL COSPLAY AT NYCC 2026",
-    url: "https://www.marvel.com/watch",
-  },
 ];
 
 const DAILY_BUGLE_ITEMS = [
@@ -193,7 +101,7 @@ const highlightMatch = (text, query) => {
   const parts = text.split(regex);
 
   return parts.map((part, idx) =>
-    regex.test(part) ? (
+    idx % 2 === 1 ? (
       <strong key={idx} className="search-match-bold">
         {part}
       </strong>
@@ -203,7 +111,24 @@ const highlightMatch = (text, query) => {
   );
 };
 
-const SearchPage = ({ onClose }) => {
+const WORD_ALIASES = {
+  dr: "dr.",
+  spiderman: "spider-man",
+  spidey: "spider-man",
+  ironman: "iron man",
+  xmen: "x-men",
+  movise: "movie",
+  movies: "movie",
+  games: "game",
+};
+
+const matchesWord = (haystack, word) => {
+  if (haystack.includes(word)) return true;
+  const alias = WORD_ALIASES[word];
+  return alias ? haystack.includes(alias) : false;
+};
+
+const SearchPage = ({ onClose, onNavigate }) => {
   const [query, setQuery] = useState("");
   const [activeTab, setActiveTab] = useState("ALL");
   const [videoOffset, setVideoOffset] = useState(0);
@@ -219,19 +144,31 @@ const SearchPage = ({ onClose }) => {
   }, [onClose]);
 
   const trimmed = query.trim().toLowerCase();
+  const words = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+
+  const tabFiltered =
+    activeTab === "ALL"
+      ? SEARCH_CATALOG
+      : SEARCH_CATALOG.filter((item) => item.type === activeTab);
+
   const filteredResults = trimmed
-    ? SEARCH_CATALOG.filter((item) => {
-        if (activeTab !== "ALL" && item.type !== activeTab) return false;
-        const haystack = `${item.category} ${item.title}`.toLowerCase();
-        return trimmed
-          .split(/\s+/)
-          .every(
-            (word) =>
-              haystack.includes(word) ||
-              (word === "dr" && haystack.includes("dr.")),
-          );
-      }).slice(0, 6)
-    : [];
+    ? tabFiltered
+        .filter((item) => {
+          const haystack = `${item.category} ${item.title} ${item.subtitle || ""} ${item.keywords || ""}`.toLowerCase();
+          return words.every((word) => matchesWord(haystack, word));
+        })
+        .sort((a, b) => {
+          const aTitle = a.title.toLowerCase();
+          const bTitle = b.title.toLowerCase();
+          const aStarts = aTitle.startsWith(trimmed) ? 0 : 1;
+          const bStarts = bTitle.startsWith(trimmed) ? 0 : 1;
+          if (aStarts !== bStarts) return aStarts - bStarts;
+          const aInTitle = aTitle.includes(trimmed) ? 0 : 1;
+          const bInTitle = bTitle.includes(trimmed) ? 0 : 1;
+          return aInTitle - bInTitle;
+        })
+        .slice(0, 12)
+    : tabFiltered.slice(0, 8);
 
   const orderedVideos = [
     ...LATEST_VIDEOS.slice(videoOffset),
@@ -293,36 +230,77 @@ const SearchPage = ({ onClose }) => {
 
         <div className="search-results-layout">
           <div className="search-main-col">
-            {trimmed ? (
-              <div
-                className="search-suggestions"
-                role="region"
-                aria-label="Search results"
-              >
-                {filteredResults.length > 0 ? (
-                  filteredResults.map((item, idx) => (
-                    <a
-                      key={`${item.category}-${item.title}-${idx}`}
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="search-suggestion-row"
-                    >
+            <div
+              className="search-suggestions"
+              role="region"
+              aria-label={trimmed ? "Search results" : "Suggested results"}
+            >
+              <div className="search-suggestions-header">
+                <span>
+                  {trimmed
+                    ? `SUGGESTIONS FOR "${query.trim().toUpperCase()}" (${filteredResults.length})`
+                    : activeTab === "ALL"
+                      ? "POPULAR SUGGESTIONS"
+                      : `POPULAR IN ${activeTab}`}
+                </span>
+              </div>
+
+              {filteredResults.length > 0 ? (
+                filteredResults.map((item, idx) => (
+                  <button
+                    key={`${item.category}-${item.title}-${idx}`}
+                    type="button"
+                    className="search-suggestion-row"
+                    onClick={() => {
+                      if (onNavigate && item.page) {
+                        onNavigate(item.page);
+                      } else {
+                        onClose();
+                      }
+                    }}
+                  >
+                    <div className="search-suggestion-thumb-wrap">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="search-suggestion-thumb"
+                        loading="lazy"
+                        onError={(e) => {
+                          if (
+                            item.fallbackImage &&
+                            e.currentTarget.src !== item.fallbackImage
+                          ) {
+                            e.currentTarget.src = item.fallbackImage;
+                          }
+                        }}
+                      />
+                    </div>
+                    <div className="search-suggestion-body">
                       <span className="search-suggestion-cat">
                         {item.category}
                       </span>
                       <span className="search-suggestion-title">
-                        {highlightMatch(item.title, query)}
+                        {trimmed
+                          ? highlightMatch(item.title, query)
+                          : item.title}
                       </span>
-                    </a>
-                  ))
-                ) : (
-                  <div className="search-no-results">
-                    No results found for &ldquo;{query}&rdquo; in {activeTab}.
-                  </div>
-                )}
-              </div>
-            ) : null}
+                      {item.subtitle && (
+                        <span className="search-suggestion-sub">
+                          {item.subtitle}
+                        </span>
+                      )}
+                    </div>
+                    <span className="search-suggestion-arrow" aria-hidden="true">
+                      &rsaquo;
+                    </span>
+                  </button>
+                ))
+              ) : (
+                <div className="search-no-results">
+                  No results found for &ldquo;{query}&rdquo; in {activeTab}.
+                </div>
+              )}
+            </div>
           </div>
 
           <aside className="daily-bugle-box" aria-label="The Daily Bugle">
