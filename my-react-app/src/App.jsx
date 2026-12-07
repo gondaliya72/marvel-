@@ -4,6 +4,8 @@ import "./App.css";
 import AuthModal from "./components/AuthModal";
 import SearchPage from "./components/SearchPage";
 import NewsPage from "./pages/news";
+import ComicsPage from "./pages/comics";
+import CharactersPage from "./pages/characters";
 import {
   MARVEL_MOVIES,
   OTHER_MOVIES,
@@ -318,7 +320,10 @@ const App = () => {
             <h2
               key={item}
               className={`home ${
-                activeNavMenu === item || (item === "NEWS" && activePage === "news")
+                activeNavMenu === item ||
+                (item === "NEWS" && activePage === "news") ||
+                (item === "COMICS" && activePage === "comics") ||
+                (item === "CHARACTERS" && activePage === "characters")
                   ? "nav-active"
                   : ""
               }`}
@@ -326,6 +331,14 @@ const App = () => {
               onClick={() => {
                 if (item === "NEWS") {
                   setActivePage("news");
+                  setActiveNavMenu(null);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                } else if (item === "COMICS") {
+                  setActivePage("comics");
+                  setActiveNavMenu(null);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                } else if (item === "CHARACTERS") {
+                  setActivePage("characters");
                   setActiveNavMenu(null);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 } else {
@@ -428,6 +441,10 @@ const App = () => {
         <>
           {activePage === "news" ? (
             <NewsPage />
+          ) : activePage === "comics" ? (
+            <ComicsPage />
+          ) : activePage === "characters" ? (
+            <CharactersPage />
           ) : (
             <>
           {/* Hero Slider */}
