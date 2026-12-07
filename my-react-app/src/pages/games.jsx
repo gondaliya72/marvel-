@@ -677,9 +677,8 @@ const GamesPage = () => {
             {activeNews.map((item) => (
               <a
                 key={item.id}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#games-news"
+                onClick={(e) => e.preventDefault()}
                 className="games-news-card"
               >
                 <div className="games-news-thumb-wrap">
@@ -726,9 +725,8 @@ const GamesPage = () => {
               <button
                 key={page}
                 type="button"
-                className={`games-page-btn ${
-                  newsPage === page ? "active" : ""
-                }`}
+                className={`games-page-btn ${newsPage === page ? "active" : ""
+                  }`}
                 onClick={() => setNewsPage(page)}
                 aria-current={newsPage === page ? "page" : undefined}
               >
@@ -862,14 +860,13 @@ const GamesPage = () => {
                   )}
                 </div>
                 <p className="game-modal-desc">{selectedGame.description}</p>
-                <a
-                  href={selectedGame.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setSelectedGame(null)}
                   className="game-modal-cta"
                 >
-                  VIEW ON MARVEL.COM
-                </a>
+                  BACK TO GAMES
+                </button>
               </div>
             </div>
           </div>

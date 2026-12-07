@@ -530,40 +530,15 @@ export const NAV_MEGA_MENUS = {
     searchUrl: "https://www.marvel.com/watch",
   },
   MORE: {
+    isSimpleMore: true,
+    heading: "MORE",
     topLinks: [
-      { label: "MARVEL UNLIMITED", href: "https://www.marvel.com/unlimited", external: true },
+      { label: "LIFESTYLE", href: "https://www.marvel.com/culture-lifestyle", external: true },
+      { label: "ROLE-PLAYING GAME", href: "https://www.marvel.com/rpg", external: true },
+      { label: "GEAR", href: "https://www.marvel.com/gear", external: true },
+      { label: "BOOKS", href: "https://www.marvel.com/books", external: true },
       { label: "PODCASTS", href: "https://www.marvel.com/podcasts", external: true },
       { label: "SHOP", href: "https://www.marvel.com/shop", external: true },
-      { label: "CULTURE & LIFESTYLE", href: "https://www.marvel.com/culture-lifestyle", external: true },
     ],
-    heading: "MORE FROM MARVEL",
-    cards: [
-      {
-        category: "MARVEL UNLIMITED",
-        title: "Unlock 30,000+ Digital Comics Today",
-        image: "https://cdn.marvel.com/content/1x/musunset2026_com_mas_dsk_02.webp",
-        url: "https://www.marvel.com/unlimited",
-      },
-      {
-        category: "PODCASTS",
-        title: "Listen to the Official Avengers: Doomsday Podcast",
-        image: "https://cdn.marvel.com/content/1x/countdowntoavengersdoomsdayofficialpodcast_lob_mas_dsk_01.webp",
-        url: "https://www.marvel.com/podcasts",
-      },
-      {
-        category: "DISNEY+",
-        title: "Stream the Marvel Cinematic Universe on Disney+",
-        image: "https://cdn.marvel.com/content/2x/dplus_lob_mas_dsk_05.webp",
-        url: "https://www.disneyplus.com/brand/marvel",
-      },
-      {
-        category: "MUSIC",
-        title: "Listen to the Official Marvel Music Playlist",
-        image: "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_mas_dsk_04.webp",
-        url: "https://open.spotify.com",
-      },
-    ],
-    searchBy: ["PODCASTS", "SHOP", "THEME PARKS", "MARVEL INSIDER", "HELP"],
-    searchUrl: "https://www.marvel.com",
   },
 };

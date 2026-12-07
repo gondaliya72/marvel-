@@ -7,51 +7,12 @@ import NewsPage from "./pages/news";
 import ComicsPage from "./pages/comics";
 import CharactersPage from "./pages/characters";
 import GamesPage from "./pages/games";
-import {
-  MARVEL_MOVIES,
-  OTHER_MOVIES,
-  SPOTIFY_TRACKS,
-  APPLE_TRACKS,
-  NAV_ITEMS,
-  NAV_MEGA_MENUS,
-} from "./data/marvelData";
+import MoviesPage from "./pages/movies";
+import TvShowsPage from "./pages/tvshows";
+import VideosPage from "./pages/videos";
+import { NAV_ITEMS, NAV_MEGA_MENUS } from "./data/marvelData";
 
 const App = () => {
-  const slides = [
-    {
-      image:
-        "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_mas_dsk_04.webp",
-      title: "AVENGERS",
-      subtitle: "DOOMSDAY",
-      description:
-        "Get your tickets for 'Avengers: Doomsday' now.",
-      button1: "GET TICKETS NOW",
-      button2: "WATCH D23 SPECIAL LOOK",
-    },
-    {
-      image:
-        "https://cdn.marvel.com/content/1x/countdowntoavengersdoomsdayofficialpodcast_lob_mas_dsk_01.webp",
-      title: "COUNTDOWN",
-      subtitle: "TO DOOMSDAY",
-      description:
-        "Listen to the official Avengers: Doomsday podcast.",
-      button1: "LISTEN NOW",
-      button2: "EXPLORE MORE",
-    },
-    {
-      image:
-        "https://cdn.marvel.com/content/1x/musunset2026_com_mas_dsk_02.webp",
-      title: "MARVEL",
-      subtitle: "STUDIOS",
-      description:
-        "Discover more from Marvel Studios.",
-      button1: "EXPLORE NOW",
-      button2: "DISCOVER MORE",
-    },
-  ];
-
-  const [currentImage, setCurrentImage] = useState(0);
-  const [newsPage, setNewsPage] = useState(1);
   const [authMode, setAuthMode] = useState(null);
   const [signedInEmail, setSignedInEmail] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -60,124 +21,19 @@ const App = () => {
 
   const currentMegaMenu = activeNavMenu ? NAV_MEGA_MENUS[activeNavMenu] : null;
 
-  const newsPages = {
-    1: [
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_mas_dsk_04.webp",
-        category: "MOVIES",
-        title: "Watch the Final 'Avengers: Doomsday' Trailer",
-        url: "https://www.marvel.com/movies",
-      },
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/musunset2026_com_mas_dsk_02.webp",
-        category: "COMICS",
-        title: "November 18's New Marvel Comics: The Full List",
-        url: "https://www.marvel.com/comics",
-      },
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/countdowntoavengersdoomsdayofficialpodcast_lob_mas_dsk_01.webp",
-        category: "MOVIES",
-        title:
-          "Countdown to 'Avengers: Doomsday' with Marvel Movies and Shows on Disney+",
-        url: "https://www.marvel.com/movies",
-      },
-      {
-        image:
-          "https://cdn.marvel.com/content/2x/dplus_lob_mas_dsk_05.webp",
-        category: "MOVIES",
-        title: "Everything to Know About 'Avengers: Doomsday'",
-        url: "https://www.marvel.com/movies",
-      },
-    ],
-    2: [
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/spidermanbrandnewday_lob_crd_02.webp",
-        category: "MOVIES",
-        title: "'Spider-Man: Brand New Day' First Look & Release Details",
-        url: "https://www.marvel.com/movies",
-      },
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/thefantasticfourfirststeps_lob_crd_03.webp",
-        category: "MOVIES",
-        title: "Inside 'The Fantastic Four: First Steps' Retro-Futuristic World",
-        url: "https://www.marvel.com/movies",
-      },
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/thenewavengers_lob_crd_01.webp",
-        category: "MOVIES",
-        title: "Meet the Team Behind 'Thunderbolts*'",
-        url: "https://www.marvel.com/movies",
-      },
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/captainamericabravenewworld_lob_crd_05.webp",
-        category: "MOVIES",
-        title: "Sam Wilson Takes Flight in 'Captain America: Brave New World'",
-        url: "https://www.marvel.com/movies",
-      },
-    ],
-    3: [
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/deadpoolandwolverine_lob_crd_03.webp",
-        category: "MOVIES",
-        title: "'Deadpool & Wolverine' Now Streaming on Disney+",
-        url: "https://www.marvel.com/movies",
-      },
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/blackpanther3_lob_crd_01.webp",
-        category: "MOVIES",
-        title: "Black Panther 3 Announced for December 2028",
-        url: "https://www.marvel.com/movies",
-      },
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/avengersdoomsday_lob_mas_dsk_04.webp",
-        category: "MOVIES",
-        title: "Tickets Now On Sale for 'Avengers: Doomsday'",
-        url: "https://www.marvel.com/movies",
-      },
-      {
-        image:
-          "https://cdn.marvel.com/content/1x/countdowntoavengersdoomsdayofficialpodcast_lob_mas_dsk_01.webp",
-        category: "PODCASTS",
-        title: "Listen to the Official Avengers: Doomsday Podcast",
-        url: "https://www.marvel.com/movies",
-      },
-    ],
-  };
-
-  const pageNumbers = [1, 2, 3, 4, 5];
-  const activeNews = newsPages[newsPage] || newsPages[((newsPage - 1) % 3) + 1];
-
-  const [showAllMovies, setShowAllMovies] = useState(false);
-  const [activeSpotifyTrack, setActiveSpotifyTrack] = useState(1);
-  const [activeAppleTrack, setActiveAppleTrack] = useState(0);
-
-  const visibleMarvelMovies = showAllMovies
-    ? MARVEL_MOVIES
-    : MARVEL_MOVIES.slice(0, 24);
-
-  const handleNextNewsPage = () => {
-    setNewsPage((prev) => (prev >= 325 ? 1 : prev + 1));
-  };
-
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % slides.length);
-    }, 4000);
-
-    return () => clearInterval(interval);
+    const handleBlockMarvelExternal = (e) => {
+      const anchor = e.target.closest("a");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") || "";
+      if (/^https?:\/\/([^/]+\.)?(marvel\.com|marvelhq\.com)/i.test(href)) {
+        e.preventDefault();
+      }
+    };
+    document.addEventListener("click", handleBlockMarvelExternal, true);
+    return () =>
+      document.removeEventListener("click", handleBlockMarvelExternal, true);
   }, []);
-
-  const currentSlide = slides[currentImage];
 
   return (
     <>
@@ -231,9 +87,13 @@ const App = () => {
 
         <div className="header-right">
           <a
-            href="https://www.marvel.com/comics"
-            target="_blank"
-            rel="noreferrer"
+            href="#comics"
+            onClick={(e) => {
+              e.preventDefault();
+              setIsSearchOpen(false);
+              setActivePage("comics");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
             className="comics-promo"
           >
             <svg
@@ -320,15 +180,17 @@ const App = () => {
           {NAV_ITEMS.map((item) => (
             <h2
               key={item}
-              className={`home ${
-                activeNavMenu === item ||
+              className={`home ${activeNavMenu === item ||
                 (item === "NEWS" && activePage === "news") ||
                 (item === "COMICS" && activePage === "comics") ||
                 (item === "CHARACTERS" && activePage === "characters") ||
-                (item === "GAMES" && activePage === "games")
-                  ? "nav-active"
-                  : ""
-              }`}
+                (item === "GAMES" && activePage === "games") ||
+                (item === "MOVIES" && activePage === "movies") ||
+                (item === "TV SHOWS" && activePage === "tvshows") ||
+                (item === "VIDEOS" && activePage === "videos")
+                ? "nav-active"
+                : ""
+                }`}
               onMouseEnter={() => setActiveNavMenu(item)}
               onClick={() => {
                 if (item === "NEWS") {
@@ -347,6 +209,18 @@ const App = () => {
                   setActivePage("games");
                   setActiveNavMenu(null);
                   window.scrollTo({ top: 0, behavior: "smooth" });
+                } else if (item === "MOVIES") {
+                  setActivePage("movies");
+                  setActiveNavMenu(null);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                } else if (item === "TV SHOWS") {
+                  setActivePage("tvshows");
+                  setActiveNavMenu(null);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                } else if (item === "VIDEOS") {
+                  setActivePage("videos");
+                  setActiveNavMenu(null);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
                 } else {
                   setActiveNavMenu((prev) => (prev === item ? null : item));
                 }
@@ -359,84 +233,142 @@ const App = () => {
 
         {currentMegaMenu && (
           <div
-            className="news-megamenu"
+            className={`news-megamenu ${
+              currentMegaMenu.isSimpleMore ? "news-megamenu--more" : ""
+            }`}
             role="region"
             aria-label={currentMegaMenu.heading}
           >
-            <div className="megamenu-top-links">
-              {currentMegaMenu.topLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.external ? "_blank" : undefined}
-                  rel={link.external ? "noreferrer" : undefined}
-                  onClick={(e) => {
-                    if (link.href === "#latest-news") {
-                      e.preventDefault();
-                      setActivePage("news");
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }
-                    setActiveNavMenu(null);
-                  }}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
+            {currentMegaMenu.isSimpleMore ? (
+              <>
+                <div className="more-megamenu-links">
+                  {currentMegaMenu.topLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noreferrer" : undefined}
+                      onClick={() => setActiveNavMenu(null)}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
 
-            <h3 className="megamenu-heading">{currentMegaMenu.heading}</h3>
+                <div className="more-megamenu-socials" aria-label="Marvel social links">
+                  <a href="https://www.facebook.com/Marvel" target="_blank" rel="noreferrer" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C6.48 2 2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99C18.34 21.13 22 16.99 22 12c0-5.52-4.48-10-10-10z" />
+                    </svg>
+                  </a>
+                  <a href="https://x.com/Marvel" target="_blank" rel="noreferrer" aria-label="X">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  </a>
+                  <a href="https://www.instagram.com/marvel" target="_blank" rel="noreferrer" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </a>
+                  <a href="https://marvelentertainment.tumblr.com" target="_blank" rel="noreferrer" aria-label="Tumblr">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M14.56 17.85c-.76 0-1.43-.42-1.43-1.46V11.2h3V8.6h-3V4.5h-2.25c-.12 2.2-1.18 3.65-3.13 4.25v2.45h1.68v5.5c0 2.13 1.46 3.3 3.74 3.3 1.04 0 1.98-.22 2.57-.55l-.55-1.93c-.45.22-.97.33-1.63.33z" />
+                    </svg>
+                  </a>
+                  <a href="https://www.youtube.com/marvel" target="_blank" rel="noreferrer" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                      <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.75 12 4.75 12 4.75s-5.93 0-7.64.49A2.75 2.75 0 0 0 2.42 7.19 28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.49 7.64.49 7.64.49s5.93 0 7.64-.49a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15V9l5.2 3-5.2 3z" />
+                    </svg>
+                  </a>
+                  <a href="https://www.snapchat.com/add/marvel" target="_blank" rel="noreferrer" aria-label="Snapchat">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2.5c-2.75 0-4.7 1.85-4.7 4.75v1.6c-.45.1-.95-.05-1.25-.25-.3-.2-.7-.1-.85.2-.15.3-.05.7.25.85.55.3 1.2.45 1.85.45v.55c-.45 1.15-1.5 2.15-2.85 2.6-.35.1-.55.45-.45.8.08.28.32.45.6.45.25 0 .7.1 1.15.35.25.15.35.45.25.75-.1.3.1.65.45.75.6.15 1.3.3 1.85.65.7.45 1.7.95 3.7.95s3-.5 3.7-.95c.55-.35 1.25-.5 1.85-.65.35-.1.55-.45.45-.75-.1-.3 0-.6.25-.75.45-.25.9-.35 1.15-.35.28 0 .52-.17.6-.45.1-.35-.1-.7-.45-.8-1.35-.45-2.4-1.45-2.85-2.6v-.55c.65 0 1.3-.15 1.85-.45.3-.15.4-.55.25-.85-.15-.3-.55-.4-.85-.2-.3.2-.8.35-1.25.25V7.25C16.7 4.35 14.75 2.5 12 2.5z" />
+                    </svg>
+                  </a>
+                  <a href="https://www.pinterest.com/marvelofficial" target="_blank" rel="noreferrer" aria-label="Pinterest">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.42 0 .86-.55 2.15-.84 3.35-.24 1 .5 1.82 1.49 1.82 1.79 0 3.16-1.89 3.16-4.61 0-2.41-1.73-4.1-4.21-4.1-2.87 0-4.55 2.15-4.55 4.37 0 .87.33 1.8.75 2.3.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.63-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.63 2.39c-.23.87-.84 1.97-1.25 2.64.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
+                    </svg>
+                  </a>
+                  <a href="https://www.twitch.tv/marvel" target="_blank" rel="noreferrer" aria-label="Twitch">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M4.26 2L2.5 5.5v14h5v2.5h2.5l2.5-2.5h4l4.5-4.5V2H4.26zm14.74 12l-2.5 2.5h-4.5l-2.5 2.5v-2.5H6V4h13v10zm-4.5-7h2v5h-2V7zm-4.5 0h2v5h-2V7z" />
+                    </svg>
+                  </a>
+                  <a href="https://www.tiktok.com/@marvel" target="_blank" rel="noreferrer" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z" />
+                    </svg>
+                  </a>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="megamenu-top-links">
+                  {currentMegaMenu.topLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noreferrer" : undefined}
+                      onClick={(e) => {
+                        if (link.href === "#latest-news") {
+                          e.preventDefault();
+                          setActivePage("news");
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }
+                        setActiveNavMenu(null);
+                      }}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
 
-            <div className="megamenu-grid">
-              {currentMegaMenu.cards.map((item) => (
-                <a
-                  key={item.title}
-                  href={item.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="megamenu-card"
-                  onClick={(e) => {
-                    if (link.href === "#latest-news") {
-                      e.preventDefault();
-                      setActivePage("news");
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }
-                    setActiveNavMenu(null);
-                  }}
-                >
-                  <div className="megamenu-thumb-wrap">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="megamenu-thumb"
-                    />
-                  </div>
-                  <p className="megamenu-cat">{item.category}</p>
-                  <h4 className="megamenu-title">{item.title}</h4>
-                </a>
-              ))}
-            </div>
+                <h3 className="megamenu-heading">{currentMegaMenu.heading}</h3>
 
-            <div className="megamenu-search-by">
-              <span className="megamenu-search-label">SEARCH BY</span>
-              {currentMegaMenu.searchBy.map((cat) => (
-                <a
-                  key={cat}
-                  href={currentMegaMenu.searchUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={(e) => {
-                    if (link.href === "#latest-news") {
-                      e.preventDefault();
-                      setActivePage("news");
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }
-                    setActiveNavMenu(null);
-                  }}
-                >
-                  {cat}
-                </a>
-              ))}
-            </div>
+                <div className="megamenu-grid">
+                  {currentMegaMenu.cards.map((item) => (
+                    <a
+                      key={item.title}
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="megamenu-card"
+                      onClick={() => setActiveNavMenu(null)}
+                    >
+                      <div className="megamenu-thumb-wrap">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="megamenu-thumb"
+                        />
+                      </div>
+                      <p className="megamenu-cat">{item.category}</p>
+                      <h4 className="megamenu-title">{item.title}</h4>
+                    </a>
+                  ))}
+                </div>
+
+                <div className="megamenu-search-by">
+                  <span className="megamenu-search-label">SEARCH BY</span>
+                  {currentMegaMenu.searchBy.map((cat) => (
+                    <a
+                      key={cat}
+                      href={currentMegaMenu.searchUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => setActiveNavMenu(null)}
+                    >
+                      {cat}
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         )}
       </nav>
@@ -453,510 +385,15 @@ const App = () => {
             <CharactersPage />
           ) : activePage === "games" ? (
             <GamesPage />
+          ) : activePage === "tvshows" ? (
+            <TvShowsPage />
+          ) : activePage === "videos" ? (
+            <VideosPage />
+          ) : activePage === "movies" ? (
+            <MoviesPage />
           ) : (
-            <>
-          {/* Hero Slider */}
-          <section className="hero">
-            {slides.map((slide, index) => (
-              <img
-                key={slide.image}
-                src={slide.image}
-                alt={slide.title}
-                className={`hero-image ${currentImage === index ? "active" : ""
-                  }`}
-              />
-            ))}
-
-            {/* Content changes with the background */}
-            <div className="hero-content" key={currentImage}>
-              <div className="hero-logo">
-                <span className="marvel-label">
-                  <span>MARVEL</span> STUDIOS
-                </span>
-
-                <div className="avengers-word">
-                  {currentSlide.title}
-                </div>
-
-                <div className="doomsday-word">
-                  {currentSlide.subtitle}
-                </div>
-              </div>
-
-              <p className="hero-description">
-                {currentSlide.description}
-              </p>
-
-              <div className="hero-buttons">
-                <a href="#movies" className="hero-btn">
-                  {currentSlide.button1}
-                </a>
-
-                <a
-                  href="https://www.marvel.com"
-                  className="hero-btn"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {currentSlide.button2}
-                </a>
-              </div>
-            </div>
-          </section>
-
-          {/* Movies */}
-          <div className="div1" id="movies">
-            <div className="div2">
-              <img
-                className="img1 im"
-                src="https://cdn.marvel.com/content/1x/avengersdoomsday_lob_crd_03.webp"
-                alt="Avengers Doomsday"
-              />
-              <h2 className="h2">Avengers: Doomsday</h2>
-              <p className="p1">DEC 18, 2026</p>
-            </div>
-
-            <div className="div2">
-              <img
-                className="img1 im"
-                src="https://cdn.marvel.com/content/1x/spidermanbrandnewday_lob_crd_02.webp"
-                alt="Spider-Man Brand New Day"
-              />
-              <h2 className="h2">Spider-Man: Brand New Day</h2>
-              <p className="p1">2026</p>
-            </div>
-
-            <div className="div2">
-              <img
-                className="img1 im"
-                src="https://cdn.marvel.com/content/1x/thefantasticfourfirststeps_lob_crd_03.webp"
-                alt="The Fantastic Four"
-              />
-              <h2 className="h2">The Fantastic Four: First Steps</h2>
-              <p className="p1">2025</p>
-            </div>
-
-            <div className="div2">
-              <img
-                className="img1 im"
-                src="https://cdn.marvel.com/content/1x/thenewavengers_lob_crd_01.webp"
-                alt="Thunderbolts"
-              />
-              <h2 className="h2">Thunderbolts*</h2>
-              <p className="p1">2025</p>
-            </div>
-
-            <div className="div2">
-              <img
-                className="img1 im"
-                src="https://cdn.marvel.com/content/1x/captainamericabravenewworld_lob_crd_05.webp"
-                alt="Captain America"
-              />
-              <h2 className="h2">Captain America: Brave New World</h2>
-              <p className="p1">2025</p>
-            </div>
-
-            <div className="div2">
-              <img
-                className="img1 im"
-                src="https://cdn.marvel.com/content/1x/deadpoolandwolverine_lob_crd_03.webp"
-                alt="Deadpool and Wolverine"
-              />
-              <h2 className="h2">Deadpool & Wolverine</h2>
-              <p className="p1">2024</p>
-            </div>
-          </div>
-
-          {/* Disney+ Banner */}
-          <section className="div3" aria-label="Disney Plus Marvel Streaming">
-            <img
-              className="img2"
-              src="https://cdn.marvel.com/content/2x/dplus_lob_mas_dsk_05.webp"
-              alt="Marvel Universe on Disney Plus"
-            />
-            <div className="disney-overlay" aria-hidden="true" />
-            <div className="disney-content">
-              <div className="disney-logo">
-                <svg viewBox="0 0 210 96" className="disney-svg" role="img" aria-label="Disney+">
-                  <defs>
-                    <linearGradient id="disneyArcGrad" x1="0%" y1="50%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#0063e5" stopOpacity="0" />
-                      <stop offset="45%" stopColor="#0a84ff" />
-                      <stop offset="100%" stopColor="#4de1ff" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M 42 38 C 70 6, 138 4, 166 40"
-                    fill="none"
-                    stroke="url(#disneyArcGrad)"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                  />
-                  <text
-                    x="14"
-                    y="72"
-                    fill="#ffffff"
-                    fontFamily="Georgia, 'Times New Roman', serif"
-                    fontSize="40"
-                    fontWeight="700"
-                    letterSpacing="0.5"
-                  >
-                    Disney
-                  </text>
-                  <path
-                    d="M 164 48 V 72 M 152 60 H 176"
-                    stroke="#ffffff"
-                    strokeWidth="4.2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-
-              <h2 className="disney-title">A UNIVERSE OF SUPER HEROES</h2>
-              <p className="disney-subtitle">
-                All Your Favorite Stories and More. Start Streaming Now.
-              </p>
-
-              <a
-                href="https://www.disneyplus.com/brand/marvel"
-                className="disney-btn"
-                target="_blank"
-                rel="noreferrer"
-              >
-                STREAM NOW
-              </a>
-            </div>
-          </section>
-
-          <div className="banner-social-row" aria-label="Marvel Social Links">
-            <a
-              href="https://www.facebook.com/Marvel"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Marvel on Facebook"
-              className="banner-social-link"
-            >
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-                <path d="M12 2a10 10 0 0 0-1.56 19.88v-7h-2.54v-2.88h2.54v-2.2c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.77l-.44 2.88h-2.33v7A10 10 0 0 0 12 2z" />
-              </svg>
-            </a>
-            <a
-              href="https://x.com/Marvel"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Marvel on X"
-              className="banner-social-link"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-            </a>
-            <a
-              href="https://www.instagram.com/marvel"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Marvel on Instagram"
-              className="banner-social-link"
-            >
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-              </svg>
-            </a>
-          </div>
-
-          {/* Latest News */}
-          <section id="latest-news" className="div4" aria-label="Latest Movies News">
-            <h3>LATEST MOVIES NEWS</h3>
-          </section>
-
-          <section className="div5">
-            <div className="news-grid">
-              {activeNews.map((item) => (
-                <a
-                  key={item.title}
-                  href={item.url}
-                  className="news-card"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <div className="news-thumb-wrap">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="news-thumb"
-                    />
-                  </div>
-                  <p className="news-category">{item.category}</p>
-                  <h4 className="news-title">{item.title}</h4>
-                </a>
-              ))}
-            </div>
-
-            <nav className="news-pagination" aria-label="News pagination">
-              {pageNumbers.map((page) => (
-                <button
-                  key={page}
-                  type="button"
-                  className={`news-page-btn ${newsPage === page ? "active" : ""}`}
-                  onClick={() => setNewsPage(page)}
-                  aria-current={newsPage === page ? "page" : undefined}
-                >
-                  {page}
-                </button>
-              ))}
-
-              <span className="news-ellipsis" aria-hidden="true">
-                ...
-              </span>
-
-              <button
-                type="button"
-                className={`news-page-btn ${newsPage === 325 ? "active" : ""}`}
-                onClick={() => setNewsPage(325)}
-                aria-current={newsPage === 325 ? "page" : undefined}
-              >
-                325
-              </button>
-
-              <button
-                type="button"
-                className="news-next-btn"
-                onClick={handleNextNewsPage}
-              >
-                NEXT <span aria-hidden="true">&rsaquo;</span>
-              </button>
-            </nav>
-          </section>
-
-          {/* Marvel Movies */}
-          <div className="div6">
-            <h4>MARVEL MOVIES</h4>
-          </div>
-
-          <div className="div7">
-            {visibleMarvelMovies.map((movie) => (
-              <a
-                key={movie.title}
-                href="https://www.marvel.com/movies"
-                className="div2 marvel-movie-card"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <img
-                  className="img3 im"
-                  src={movie.image}
-                  alt={movie.title}
-                />
-                <h2 className="h2">{movie.title}</h2>
-                <p className="p1">{movie.release}</p>
-              </a>
-            ))}
-          </div>
-
-          <div className="load-more-wrap">
-            <button
-              type="button"
-              className="load-more-btn"
-              onClick={() => setShowAllMovies((prev) => !prev)}
-            >
-              {showAllMovies ? "SHOW LESS" : "LOAD MORE"}
-            </button>
-          </div>
-
-          {/* Other Movies */}
-          <div className="div6">
-            <h4>OTHER MOVIES</h4>
-          </div>
-
-          <div className="div7">
-            {OTHER_MOVIES.map((movie) => (
-              <a
-                key={movie.title}
-                href="https://www.marvel.com/movies"
-                className="div2 marvel-movie-card"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <img
-                  className="img3 im"
-                  src={movie.image}
-                  alt={movie.title}
-                />
-                <h2 className="h2">{movie.title}</h2>
-                <p className="p1">{movie.release}</p>
-              </a>
-            ))}
-          </div>
-
-          {/* Marvel Music Playlist */}
-          <section className="music-section" aria-label="Marvel Music Playlist">
-            <h4 className="music-heading">MARVEL MUSIC PLAYLIST</h4>
-
-            <div className="music-grid">
-              {/* Spotify-style Card */}
-              <div className="spotify-card">
-                <div className="spotify-top-area">
-                  <div className="spotify-header">
-                    <div className="spotify-cover">
-                      <span className="spotify-cover-marvel">MARVEL</span>
-                      <span className="spotify-cover-music">MUSIC</span>
-                    </div>
-
-                    <div className="spotify-meta">
-                      <div className="spotify-title-row">
-                        <h3>Marvel Music</h3>
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="#ffffff"
-                          aria-label="Spotify"
-                        >
-                          <path d="M12 1.5A10.5 10.5 0 1 0 22.5 12 10.51 10.51 0 0 0 12 1.5zm4.81 15.14a.66.66 0 0 1-.91.22c-2.49-1.52-5.63-1.87-9.32-1.02a.66.66 0 1 1-.3-1.28c4.04-.93 7.51-.53 10.31 1.18a.66.66 0 0 1 .22.9zm1.29-2.87a.82.82 0 0 1-1.13.27c-2.85-1.75-7.2-2.26-10.58-1.24a.82.82 0 1 1-.48-1.57c3.86-1.17 8.65-.6 11.92 1.41a.82.82 0 0 1 .27 1.13zm.11-2.99c-3.42-2.03-9.06-2.22-12.33-1.23a.98.98 0 1 1-.57-1.88c3.75-1.14 9.98-.92 13.92 1.42a.98.98 0 0 1-1.02 1.69z" />
-                        </svg>
-                      </div>
-                      <p className="spotify-sub">
-                        <span className="spotify-preview-pill">Preview</span>
-                        Marvel Music
-                      </p>
-                      <a
-                        href="https://open.spotify.com"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="spotify-save-link"
-                      >
-                        <span className="spotify-plus-circle">+</span>
-                        Save on Spotify
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="spotify-controls">
-                    <span className="spotify-ctrl">&#9198;</span>
-                    <span className="spotify-ctrl">&#9197;</span>
-                    <span className="spotify-ctrl">&bull;&bull;&bull;</span>
-                    <a
-                      href="https://open.spotify.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="spotify-play-circle"
-                      aria-label="Play on Spotify"
-                    >
-                      &#9654;
-                    </a>
-                  </div>
-                </div>
-
-                <div className="spotify-track-list">
-                  {SPOTIFY_TRACKS.map((track) => {
-                    const isActive = activeSpotifyTrack === track.num;
-                    return (
-                      <button
-                        key={track.num}
-                        type="button"
-                        className={`spotify-track-row ${isActive ? "active" : ""}`}
-                        onClick={() => setActiveSpotifyTrack(track.num)}
-                      >
-                        <span className="spotify-track-num">
-                          {isActive ? "\u25B6" : track.num}
-                        </span>
-                        <span className="spotify-track-info">
-                          <strong>{track.title}</strong>
-                          <small>{track.artist}</small>
-                        </span>
-                        <span className="spotify-track-dur">{track.duration}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Apple Music-style Card */}
-              <div className="apple-card">
-                <div className="apple-left-panel">
-                  <span className="apple-brand">&#63743;music</span>
-
-                  <div className="apple-cover-wrap">
-                    <img
-                      src="https://cdn.marvel.com/content/1x/avengersdoomsday_lob_crd_03.webp"
-                      alt="Marvel Music Cover"
-                      className="apple-cover-img"
-                    />
-                    <span className="apple-cover-top-text">MARVEL MUSIC</span>
-                    <span className="apple-cover-corner">MARVEL</span>
-                  </div>
-
-                  <div className="apple-meta-row">
-                    <div>
-                      <h3 className="apple-title">Marvel Music</h3>
-                      <p className="apple-artist">Disney</p>
-                    </div>
-                    <span className="apple-more-circle" aria-hidden="true">
-                      &bull;&bull;&bull;
-                    </span>
-                  </div>
-
-                  <a
-                    href="https://music.apple.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="apple-play-btn"
-                  >
-                    &#9654; Play
-                  </a>
-                  <a
-                    href="https://music.apple.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="apple-view-link"
-                  >
-                    View in Apple Music &#8599;
-                  </a>
-                </div>
-
-                <div className="apple-right-panel">
-                  <div className="apple-signin-row">
-                    <a
-                      href="https://music.apple.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="apple-signin-btn"
-                    >
-                      Sign In
-                    </a>
-                  </div>
-
-                  <div className="apple-track-list">
-                    {APPLE_TRACKS.map((track, idx) => (
-                      <button
-                        key={track.title}
-                        type="button"
-                        className={`apple-track-row ${activeAppleTrack === idx ? "active" : ""
-                          } ${idx === APPLE_TRACKS.length - 1 ? "faded" : ""}`}
-                        onClick={() => setActiveAppleTrack(idx)}
-                      >
-                        <img
-                          src={track.image}
-                          alt={track.title}
-                          className="apple-track-thumb"
-                        />
-                        <span className="apple-track-text">
-                          <strong>{track.title}</strong>
-                          <small>{track.artist}</small>
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-
-                  <p className="apple-privacy-note">
-                    See how your data is managed...
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
+            <MoviesPage />
+          )}
 
           {/* Marvel Comics App Banner */}
           <section className="mu-banner comics-app-banner" aria-label="Marvel Comics App">
@@ -1019,9 +456,13 @@ const App = () => {
                 Access 35k+ Marvel Digital Comics as soon as 30 days after release.
               </p>
               <a
-                href="https://www.marvel.com/comics"
-                target="_blank"
-                rel="noreferrer"
+                href="#comics"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsSearchOpen(false);
+                  setActivePage("comics");
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
                 className="mu-join-btn"
               >
                 LEARN MORE
@@ -1032,8 +473,6 @@ const App = () => {
               </p>
             </div>
           </section>
-            </>
-          )}
 
           {/* Marvel Footer */}
           <footer className="marvel-footer">
@@ -1044,40 +483,44 @@ const App = () => {
                 </div>
 
                 <div className="footer-links-col">
-                  <a href="https://www.marvel.com/corporate/about" target="_blank" rel="noreferrer">
+                  <a href="#about" onClick={(e) => e.preventDefault()}>
                     ABOUT MARVEL
                   </a>
-                  <a href="https://help.marvel.com" target="_blank" rel="noreferrer">
+                  <a href="#help" onClick={(e) => e.preventDefault()}>
                     HELP/FAQS
                   </a>
                   <a href="https://jobs.disneycareers.com/marvel" target="_blank" rel="noreferrer">
                     CAREERS
                   </a>
-                  <a href="https://www.marvel.com/corporate/interns" target="_blank" rel="noreferrer">
+                  <a href="#internships" onClick={(e) => e.preventDefault()}>
                     INTERNSHIPS
                   </a>
                 </div>
 
                 <div className="footer-links-col">
-                  <a href="https://www.marvel.com/corporate/advertising" target="_blank" rel="noreferrer">
+                  <a href="#advertising" onClick={(e) => e.preventDefault()}>
                     ADVERTISING
                   </a>
                   <a href="https://www.disneyplus.com/brand/marvel" target="_blank" rel="noreferrer">
                     DISNEY+
                   </a>
-                  <a href="https://www.marvelhq.com" target="_blank" rel="noreferrer">
+                  <a href="#marvelhq" onClick={(e) => e.preventDefault()}>
                     MARVELHQ.COM
                   </a>
-                  <a href="https://www.marvel.com/redeem" target="_blank" rel="noreferrer">
+                  <a href="#redeem" onClick={(e) => e.preventDefault()}>
                     REDEEM DIGITAL COMICS
                   </a>
                 </div>
               </div>
 
               <a
-                href="https://www.marvel.com/comics"
-                target="_blank"
-                rel="noreferrer"
+                href="#comics"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsSearchOpen(false);
+                  setActivePage("comics");
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
                 className="footer-comics-promo"
               >
                 <svg
